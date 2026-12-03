@@ -26,6 +26,11 @@ public class JobController {
         return jobService.search(level, skill, page, size);
     }
 
+    @GetMapping("/stats")
+    public JobStatsResponse stats() {
+        return jobService.stats();
+    }
+
     @GetMapping("/{id}")
     public JobResponse getById(@PathVariable Long id) {
         return jobService.getById(id);
